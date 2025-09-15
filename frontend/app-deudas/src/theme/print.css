@@ -1,0 +1,121 @@
+@media print {
+  /* Hide navigation elements and other UI that shouldn't be printed */
+  nav,
+  .MuiDrawer-root,
+  .no-print,
+  button:not(.print-visible),
+  .MuiAppBar-root,
+  .MuiToolbar-root {
+    display: none !important;
+  }
+
+  /* Show elements that should only appear when printing */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Main container adjustments */
+  body,
+  html,
+  #root,
+  .MuiContainer-root {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: white !important;
+  }
+
+  /* Ensure good contrast for printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Adjust typography for better print quality */
+  body {
+    font-size: 12pt !important;
+  }
+
+  h1 {
+    font-size: 18pt !important;
+  }
+
+  h2 {
+    font-size: 16pt !important;
+  }
+
+  h3 {
+    font-size: 14pt !important;
+  }
+
+  /* Force color for some elements */
+  .MuiChip-colorPrimary {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  .MuiChip-colorSecondary {
+    background-color: #ff0000 !important;
+    color: #ffffff !important;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+
+  .page-break-after {
+    page-break-after: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+
+  /* Table adjustments for printing */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  table th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold !important;
+    text-align: left !important;
+    border-bottom: 1px solid #000 !important;
+  }
+
+  table td {
+    border-bottom: 1px solid #ddd !important;
+  }
+
+  /* Grid adjustments */
+  .MuiDataGrid-root {
+    border: none !important;
+  }
+
+  .MuiDataGrid-columnHeaders {
+    background-color: #f0f0f0 !important;
+    border-bottom: 2px solid #000 !important;
+  }
+
+  /* Charts */
+  canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Paper components */
+  .MuiPaper-root {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+
+  /* Add page numbers */
+  @page {
+    margin: 0.5cm;
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+    }
+  }
+}
